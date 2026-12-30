@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lord Murugan — Vetri Vel 3D Web Planner</title>
+  <meta name="theme-color" content="#7f0d14" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-layer" aria-hidden="true"></div>
+  <div class="bg-veil" aria-hidden="true"></div>
+  <div id="particles-layer" aria-hidden="true"></div>
+  <!-- Signature 3D Flying Lord Murugan on Peacock Stage -->
+  <div id="mayil-fly-stage" aria-hidden="true"></div>
+
+  <!-- Mobile Left Corner Drawer Toggle -->
+  <button class="sidebar-fab" id="sidebar-fab" type="button" aria-label="Open menu">☰</button>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="app-layout">
+    <!-- LEFT SIDE VERTICAL SIDEBAR -->
+    <aside class="sidebar" id="sidebar" aria-label="Planner sections">
+      <div class="sidebar-brand">
+        <img src="assets/murugan-flying-peacock.png" alt="Vetri Vel" class="sidebar-logo" />
+        <div>
+          <div class="sidebar-title">Vetri Vel</div>
+          <div class="sidebar-sub">3D Planner</div>
+        </div>
+        <button class="sidebar-close" id="sidebar-close" type="button" aria-label="Close menu">×</button>
+      </div>
+      <nav class="sidebar-nav" id="nav-tabs">
+        <button class="nav-tab active" data-view="dashboard">🪔 Dashboard</button>
+        <button class="nav-tab" data-view="calendar2027">📅 2027 Calendar</button>
+        <button class="nav-tab" data-view="specialdays">🔱 2027 Sashti &amp; Days</button>
+        <button class="nav-tab" data-view="today">✨ Today</button>
+        <button class="nav-tab" data-view="habits">🔥 Habits</button>
+        <button class="nav-tab" data-view="water">💧 Water</button>
+        <button class="nav-tab" data-view="sleep">🌙 Sleep</button>
+        <button class="nav-tab" data-view="mood">🦚 Mood</button>
+        <button class="nav-tab" data-view="goals">🏔️ Goals</button>
+        <button class="nav-tab" data-view="bookshelf">📚 Bookshelf</button>
+        <button class="nav-tab" data-view="money">💰 Money</button>
+        <button class="nav-tab" data-view="notes">📜 Notes &amp; To-Do</button>
+        <button class="nav-tab" data-view="vision">📸 Vision Board</button>
+      </nav>
+    </aside>
+
+    <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="assets/murugan-flying-peacock.png" alt="Lord Murugan on Peacock" class="brand-avatar" id="summon-logo" title="Tap to fly Lord Murugan!" />
+        <div>
+          <h1>Vetri Vel — Lord Murugan 3D Planner</h1>
+          <div class="brand-sub">Mayil Vaahanan blessings with every goal you complete 🦚✨</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="xp-pill" id="xp-pill"><span>🔱</span><span id="xp-display">0 XP</span></div>
+        <button class="pill-btn" id="install-app-btn" type="button">📲 Add to Home</button>
+        <button class="pill-btn" id="enable-notif-btn" type="button">🔔 Alerts</button>
+        <button class="pill-btn active" id="summon-mayil-btn" type="button">🦚 Murugan Buddy</button>
+        <button class="pill-btn active" id="toggle-feathers-btn" type="button">✨ Feathers On</button>
+      </div>
+    </header>
+
+<main class="view-stage">
+      <!-- 1. DASHBOARD -->
+      <section class="planner-view active" id="view-dashboard">
+        <div class="grid grid-dashboard">
+          <div class="card tilt-card hero-card">
+            <div class="card-ribbon">Vetri Vel</div>
+            <div class="hero-copy">
+              <h2>Om Saravana Bhava</h2>
+              <p>Complete all your daily habits &amp; 8 glasses of water and Lord Murugan flies in on his peacock to check in on you with a sweet question! 🦚✨</p>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button class="btn-primary" type="button" data-jump="today">Start Today 🪔</button>
+                <button class="btn-soft" type="button" data-jump="vision">Upload Vision Photos 📸</button>
+              </div>
+            </div>
+            <div class="hero-img-frame">
+              <img src="assets/murugan-kartikeya.jpg" alt="Lord Murugan Kartikeya and Peacock" />
+            </div>
+          </div>
+
+          <div class="card tilt-card">
+            <div class="card-ribbon">Time</div>
+            <div class="clock-digital" id="digital-clock">--:--</div>
+            <div class="clock-date" id="clock-date">Loading...</div>
+            <div class="clock-analog-wrap">
+              <div class="analog-clock">
+                <div class="clock-hand hand-hour" id="hand-hour"></div>
+                <div class="clock-hand hand-min" id="hand-min"></div>
+                <div class="clock-hand hand-sec" id="hand-sec"></div>
+                <div class="clock-center-dot"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card tilt-card">
+            <div class="card-ribbon">Progress</div>
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Today's Progress</h3>
+                <p class="card-subtitle">Fear fades where Vel shines</p>
+              </div>
+            </div>
+            <div class="ring-box">
+              <div class="progress-ring">
+                <svg viewBox="0 0 120 120">
+                  <circle class="ring-bg" cx="60" cy="60" r="50"></circle>
+                  <circle class="ring-fg" id="dash-ring-fg" cx="60" cy="60" r="50" stroke-dasharray="314" stroke-dashoffset="314"></circle>
+                </svg>
+                <div class="ring-label"><span id="dash-pct" style="font-size:1.3rem;">0%</span><span style="font-size:0.65rem;">DONE</span></div>
+              </div>
+              <div class="mini-stats">
+                <div class="mini-stat-row"><span>Habits</span><strong id="dash-habits">0/0</strong></div>
+                <div class="mini-stat-row"><span>Water</span><strong id="dash-water">0/8</strong></div>
+                <div class="mini-stat-row"><span>Sleep</span><strong id="dash-sleep">7h 45m</strong></div>
+                <div class="mini-stat-row"><span>Mood</span><strong id="dash-mood">Peaceful</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Professional Planner Overview Row -->
+        <div class="grid grid-2" style="margin-top:20px;">
+          <div class="card tilt-card">
+            <div class="card-ribbon">2027 Alerts</div>
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Upcoming Murugan Special Days</h3>
+                <p class="card-subtitle">Next Sashti &amp; festival reminders</p>
+              </div>
+              <button class="btn-soft" type="button" data-jump="specialdays">View All 2027 →</button>
+            </div>
+            <div class="upcoming-mini-list" id="dash-upcoming-days"></div>
+          </div>
+
+          <div class="card tilt-card">
+            <div class="card-ribbon">Focus</div>
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Today's Top 3 Priorities</h3>
+                <p class="card-subtitle">Auto-saved as you type</p>
+              </div>
+            </div>
+            <div style="display:grid; gap:10px;">
+              <input type="text" id="prio-1" placeholder="1. Morning priority or prayer..." />
+              <input type="text" id="prio-2" placeholder="2. Main focus task today..." />
+              <input type="text" id="prio-3" placeholder="3. Evening gratitude or unwind..." />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1A. FULL 12-MONTH 2027 CALENDAR -->
+      <section class="planner-view" id="view-calendar2027">
+        <div class="card tilt-card">
+          <div class="card-ribbon">2027 Full Year</div>
+          <div class="card-header vision-header">
+            <div>
+              <h2 class="card-title">2027 Full Year Calendar</h2>
+              <p class="card-subtitle">All 12 months with Sashti Viratham &amp; Major Lord Murugan festivals highlighted ✨</p>
+            </div>
+            <div class="cal-legend">
+              <span class="legend-dot major-dot">🔱 Major Festival</span>
+              <span class="legend-dot sashti-dot">🪔 Sashti Viratham</span>
+            </div>
+          </div>
+
+          <div class="cal-selected-banner" id="cal-selected-banner">
+            Tap any highlighted date below to see its festival details &amp; blessings!
+          </div>
+
+          <div class="year-calendar-grid" id="year-calendar-grid"></div>
+        </div>
+      </section>
+
+      <!-- 1B. 2027 LORD MURUGAN SPECIAL DAYS & SASHTI CALENDAR -->
+      <section class="planner-view" id="view-specialdays">
+        <div class="card tilt-card">
+          <div class="card-ribbon">2027 Calendar</div>
+          <div class="card-header vision-header">
+            <div>
+              <h2 class="card-title">2027 Sashti &amp; Lord Murugan Special Days</h2>
+              <p class="card-subtitle">Chennai / Tamil Nadu IST dates • Exact temple day may vary ±1 day by panchangam</p>
+            </div>
+            <div class="vision-actions">
+              <button class="btn-primary" id="sd-enable-notif-btn" type="button">🔔 Enable Notifications</button>
+              <button class="btn-soft" id="sd-test-notif-btn" type="button">Send Test Alert</button>
+            </div>
+          </div>
+
+          <div class="notif-banner" id="notif-status-banner">
+            <span id="notif-status-text" style="font-weight:700; font-size:0.88rem; color:var(--crimson-800);">Turn on browser notifications to get alerted on Sashti, Thai Poosam, Panguni Uthiram &amp; more!</span>
+          </div>
+
+          <div class="filter-row" id="sd-filters">
+            <button class="filter-chip active" data-filter="all" type="button">All 2027 Days</button>
+            <button class="filter-chip" data-filter="major" type="button">Major Festivals</button>
+            <button class="filter-chip" data-filter="sashti" type="button">Sashti Viratham</button>
+          </div>
+
+          <div class="special-grid" id="special-days-grid"></div>
+        </div>
+      </section>
+
+      <!-- 2. TODAY -->
+      <section class="planner-view" id="view-today">
+        <div class="grid grid-today">
+          <div class="card tilt-card">
+            <div class="card-ribbon">Today</div>
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Daily Sadhana &amp; Rituals</h2>
+                <p class="card-subtitle" id="today-summary">Add or finish a ritual to summon Lord Murugan on peacock!</p>
+              </div>
+            </div>
+            <div class="input-row">
+              <input type="text" id="new-habit-input" placeholder="Add a habit or prayer (e.g., Morning Vel mantra)..." />
+              <button class="btn-primary" id="add-habit-btn" type="button">+ Add</button>
+            </div>
+            <div class="habit-list" id="today-habit-list"></div>
+          </div>
+
+          <div class="card tilt-card temple-card">
+            <div>
+              <h3 class="card-title">Sacred Temple Lamps</h3>
+              <p class="card-subtitle">Every completed ritual lights a golden diya ✨</p>
+              <div class="temple-lamps" id="temple-lamps"></div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; font-weight:700; font-size:0.86rem; margin-bottom:8px;">
+                <span>Temple Glow</span>
+                <span id="temple-pct">0%</span>
+              </div>
+              <div style="height:12px; background:rgba(255,255,255,0.16); border-radius:999px; overflow:hidden;">
+                <div id="temple-bar" style="height:100%; width:0%; background:linear-gradient(90deg, #ffe184, #ff9f43); transition:width 0.6s var(--spring);"></div>
+              </div>
+              <p style="margin:10px 0 0; font-size:0.84rem; color:#ffe7c4;" id="temple-caption">Light all 8 diyas today for Vetri Vel energy!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. HABITS HEATMAP (FULL MONTH 28-31 DAYS) -->
+      <section class="planner-view" id="view-habits">
+        <div class="card tilt-card">
+          <div class="card-ribbon">Full Month</div>
+          <div class="card-header vision-header">
+            <div>
+              <h2 class="card-title" id="heatmap-month-title">Monthly Habit Heatmap</h2>
+              <p class="card-subtitle" id="heatmap-stats">Full month tracker — tap any tile to glow it with peacock-gold energy ✨</p>
+            </div>
+            <div class="vision-actions">
+              <button class="btn-soft" id="hm-prev-btn" type="button">← Prev</button>
+              <button class="btn-soft" id="hm-next-btn" type="button">Next →</button>
+            </div>
+          </div>
+          <div class="heatmap-scroll">
+            <table class="heatmap-table" id="heatmap-table"></table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. WATER -->
+      <section class="planner-view" id="view-water">
+        <div class="card tilt-card">
+          <div class="card-ribbon">Hydration</div>
+          <div class="water-stage">
+            <div class="murugan-bottle-wrap">
+              <div class="murugan-bottle" id="murugan-bottle">
+                <div class="bottle-cap"><span>🔱</span></div>
+                <div class="bottle-neck"></div>
+                <div class="bottle-body">
+                  <div class="water-fill" id="water-fill">
+                    <div class="water-wave"></div>
+                    <div class="water-wave wave2"></div>
+                    <div class="bottle-bubble" style="left:22%; width:9px; height:9px;"></div>
+                    <div class="bottle-bubble" style="left:58%; width:7px; height:7px; animation-delay:1.1s;"></div>
+                    <div class="bottle-bubble" style="left:76%; width:11px; height:11px; animation-delay:2.1s;"></div>
+                  </div>
+                  <div class="bottle-vel-emblem">
+                    <img src="assets/vel-diya.jpg" alt="Sacred Vel" class="bottle-vel-img" />
+                    <span class="bottle-pct-badge" id="bottle-pct-badge">63%</span>
+                  </div>
+                  <div class="bottle-feather-charm">🦚</div>
+                </div>
+                <div class="bottle-base">OM SARAVANA BHAVA</div>
+              </div>
+            </div>
+            <div>
+              <h2 class="card-title" style="font-size:1.5rem;">Daily Water Tracker</h2>
+              <div style="margin:10px 0; font-family:'Cinzel',serif; font-size:3rem; font-weight:800; color:var(--teal-800);">
+                <span id="water-count">5</span><span style="font-size:1.2rem; color:var(--ink-500);"> / 8 glasses</span>
+              </div>
+              <p id="water-msg" style="font-weight:600; color:var(--ink-700);">3 more to complete your daily goal!</p>
+              <div class="glass-dots" id="glass-dots"></div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button class="btn-primary" id="water-add-btn" type="button">💧 Pour one</button>
+                <button class="btn-soft" id="water-sub-btn" type="button">↺ Take one back</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. SLEEP -->
+      <section class="planner-view" id="view-sleep">
+        <div class="card tilt-card sleep-card">
+          <div class="card-ribbon">Rest</div>
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Sleep Arc Tracker</h2>
+              <p class="card-subtitle">Slide to record last night's peaceful rest</p>
+            </div>
+          </div>
+          <div class="sleep-big" id="sleep-duration-display">7h 45m</div>
+          <div style="color:#ffe7c4; font-weight:600;" id="sleep-quality-msg">Peaceful, restorative sleep ✨</div>
+          <svg class="sleep-svg" viewBox="0 0 600 190">
+            <path d="M 50 150 Q 300 20 550 150" stroke="rgba(255,255,255,0.22)" stroke-width="8" fill="none" stroke-linecap="round" />
+            <path id="sleep-arc-fg" d="M 50 150 Q 300 20 550 150" stroke="#ffe184" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="560" stroke-dashoffset="160" />
+            <circle id="sleep-knob" cx="420" cy="96" r="14" fill="#ffe184" />
+            <text x="50" y="178" fill="#ffe7c4" font-size="13" font-weight="700" text-anchor="middle">11:00 PM</text>
+            <text x="300" y="178" fill="#ffe7c4" font-size="13" font-weight="700" text-anchor="middle">04:00 AM</text>
+            <text x="550" y="178" fill="#ffe7c4" font-size="13" font-weight="700" text-anchor="middle">10:00 AM</text>
+          </svg>
+          <input type="range" id="sleep-slider" class="sleep-range" min="180" max="660" step="15" value="465" />
+        </div>
+      </section>
+
+      <!-- 6. MOOD -->
+      <section class="planner-view" id="view-mood">
+        <div class="card tilt-card mood-stage">
+          <div class="card-ribbon">Mood</div>
+          <h2 class="card-title">How is your spirit today?</h2>
+          <p class="card-subtitle">Tap your squishy 3D buddy to shift mood &amp; summon Mayil</p>
+          <div class="mood-blob-wrap">
+            <div class="mood-glow" id="mood-glow"></div>
+            <div class="mood-blob" id="mood-blob">
+              <div class="blob-face">
+                <div class="blob-eye left"></div>
+                <div class="blob-eye right"></div>
+                <div class="blob-cheek left"></div>
+                <div class="blob-cheek right"></div>
+                <div class="blob-mouth" id="blob-mouth"></div>
+              </div>
+            </div>
+          </div>
+          <div id="mood-label" style="font-family:'Cinzel',serif; font-size:1.6rem; font-weight:800; color:var(--crimson-800);">Peaceful</div>
+          <div class="mood-buttons" id="mood-buttons">
+            <button class="mood-btn" data-mood="Tired">🌧️ Tired</button>
+            <button class="mood-btn" data-mood="Okay">☁️ Okay</button>
+            <button class="mood-btn active" data-mood="Peaceful">🦚 Peaceful</button>
+            <button class="mood-btn" data-mood="Blessed">✨ Blessed</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. GOALS -->
+      <section class="planner-view" id="view-goals">
+        <div class="card tilt-card" style="margin-bottom:20px;">
+          <div class="card-ribbon">Add Goal</div>
+          <div class="input-row" style="margin-bottom:0; padding-top:14px;">
+            <input type="text" id="new-goal-input" placeholder="Add a new goal (e.g., Visit Palani Hills)..." />
+            <button class="btn-primary" id="add-goal-btn" type="button">+ Add Goal</button>
+          </div>
+        </div>
+        <div class="grid grid-2" id="goals-container"></div>
+      </section>
+
+      <!-- 8. BOOKSHELF -->
+      <section class="planner-view" id="view-bookshelf">
+        <div class="card tilt-card">
+          <div class="card-ribbon">Bookshelf</div>
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">3D Sacred &amp; Cozy Bookshelf</h2>
+              <p class="card-subtitle">Click any spine to pull it out &amp; log your reading</p>
+            </div>
+          </div>
+          <div class="bookshelf-wood" id="bookshelf-wood"></div>
+          <div class="grid grid-2" style="margin-top:18px; align-items:start;">
+            <div style="padding:16px; border-radius:16px; background:var(--paper-warm); border:1.5px solid var(--gold-500);">
+              <h3 style="margin:0 0 6px; font-family:'Cinzel',serif; color:var(--crimson-800);" id="sel-book-title">Select a book</h3>
+              <div style="font-size:0.86rem; color:var(--ink-700); margin-bottom:10px;" id="sel-book-author">Click a spine above</div>
+              <input type="range" id="book-page-slider" min="0" max="100" value="40" style="width:100%; accent-color:var(--crimson-700);" />
+              <div style="display:flex; justify-content:space-between; font-size:0.84rem; font-weight:700; margin-top:6px;">
+                <span id="sel-book-progress">0%</span>
+                <span id="sel-book-pages">0 / 0 pages</span>
+              </div>
+            </div>
+            <div style="display:grid; gap:8px;">
+              <input type="text" id="new-book-title" placeholder="New book title..." />
+              <div style="display:flex; gap:8px;">
+                <input type="text" id="new-book-author" placeholder="Author" />
+                <input type="number" id="new-book-pages" value="220" style="max-width:110px;" />
+              </div>
+              <button class="btn-primary" id="add-book-btn" type="button">+ Place on Shelf</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. MONEY -->
+      <section class="planner-view" id="view-money">
+        <div class="grid grid-2">
+          <div class="card tilt-card">
+            <div class="card-ribbon">Money</div>
+            <div style="font-size:0.84rem; font-weight:700; color:var(--teal-800); text-transform:uppercase;">Free to spend today</div>
+            <div class="money-hero" id="money-free-today">₹1,250</div>
+            <div class="budget-bars" id="budget-bars"></div>
+          </div>
+          <div class="card tilt-card">
+            <div class="card-ribbon">Expenses</div>
+            <h3 class="card-title" style="margin:12px 0;">Quick Spend Log</h3>
+            <div style="display:grid; grid-template-columns:1fr 110px; gap:8px; margin-bottom:8px;">
+              <input type="text" id="exp-item" placeholder="e.g., Temple flowers, coffee..." />
+              <input type="number" id="exp-amt" placeholder="₹ Amt" />
+            </div>
+            <div style="display:flex; gap:8px; margin-bottom:14px;">
+              <select id="exp-cat">
+                <option value="Everyday">Everyday</option>
+                <option value="Offerings">Offerings</option>
+                <option value="Savings">Savings</option>
+              </select>
+              <button class="btn-primary" id="add-exp-btn" type="button">+ Log</button>
+            </div>
+            <div class="habit-list" id="expense-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. NOTES & TO-DO -->
+      <section class="planner-view" id="view-notes">
+        <div class="grid grid-2">
+          <div class="card tilt-card">
+            <div class="card-ribbon">To-Do</div>
+            <div class="card-header"><h3 class="card-title">Daily To-Do List</h3></div>
+            <div class="input-row">
+              <input type="text" id="new-todo-input" placeholder="Add a to-do item..." />
+              <button class="btn-primary" id="add-todo-btn" type="button">+ Add</button>
+            </div>
+            <div class="habit-list" id="todo-list"></div>
+          </div>
+          <div class="card tilt-card">
+            <div class="card-ribbon">Journal</div>
+            <div class="card-header"><h3 class="card-title">Gratitude &amp; Prayers</h3></div>
+            <textarea id="journal-text" rows="8" placeholder="Write your prayers, gratitude & daily notes here..."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. VISION BOARD (CUSTOMER PHOTO UPLOAD) -->
+      <section class="planner-view" id="view-vision">
+        <div class="card tilt-card">
+          <div class="card-ribbon">Vision Board</div>
+          <div class="card-header vision-header">
+            <div>
+              <h2 class="card-title">My Vision Board</h2>
+              <p class="card-subtitle">Upload your own photos as golden polaroids &amp; edit captions ✨</p>
+            </div>
+            <div class="vision-actions">
+              <span class="photo-count-pill" id="vision-count-pill">3 cards</span>
+              <input type="file" id="vision-file-input" accept="image/*" multiple hidden />
+              <button class="btn-primary" id="upload-photo-btn" type="button">📷 Upload Photos</button>
+              <button class="btn-soft" id="add-slot-btn" type="button">+ Empty Card</button>
+              <button class="btn-soft" id="clear-photos-btn" type="button">Clear All</button>
+            </div>
+          </div>
+          <div class="vision-board">
+            <div class="vision-photo-grid" id="vision-photo-grid"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      Vetri Vel Muruganukku Arogara • Mayil Vaahanan 3D Planner 🦚✨
+    </footer>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Vetri Vel! ✨</div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "Lord Murugan — Vetri Vel 3D Planner",
+  "short_name": "Vetri Vel Planner",
+  "description": "Lord Murugan 3D Web Planner with 2027 Sashti & festival alerts, flying peacock animations, habits, goals & unlimited photo vision board.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#fff8ed",
+  "theme_color": "#7f0d14",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
